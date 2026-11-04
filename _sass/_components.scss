@@ -6,7 +6,7 @@
     container-name: post-list;
   }
   .posts-category {
-    font-family: 'Martian Mono', monospace; font-size: 10px; font-weight: 400;
+    font-family: 'Martian Mono', monospace; font-size: 11px; font-weight: 400;
     text-transform: uppercase; letter-spacing: 0.14em; color: var(--c-muted);
     margin: 0 0 var(--sp-3); padding-bottom: var(--sp-2); padding-left: 6px;
     border-bottom: 1px solid var(--c-border); border-left: 2px solid var(--c-accent-muted);
@@ -41,7 +41,7 @@
 
     .post-card-meta {
       display: flex; align-items: center; gap: var(--sp-2); margin-bottom: 3px; flex-wrap: wrap;
-      time { font-family: 'Martian Mono', monospace; font-size: 10px; color: var(--c-muted); font-variant-numeric: tabular-nums; }
+      time { font-family: 'Martian Mono', monospace; font-size: 11px; color: var(--c-muted); font-variant-numeric: tabular-nums; }
     }
 
     .post-card-title {
@@ -82,7 +82,7 @@
 
   /* ── Badges ── */
   .badge {
-    font-family: 'Martian Mono', monospace; font-size: 10px; padding: 1px 5px;
+    font-family: 'Martian Mono', monospace; font-size: 11px; padding: 2px 6px;
     border-radius: 100px; font-weight: 400; text-transform: uppercase;
     letter-spacing: 0.06em; line-height: 1.7; white-space: nowrap;
   }
@@ -110,13 +110,13 @@
 
   /* ── Archive ── */
   .archive-year { margin-bottom: var(--sp-5); }
-  .archive-year h2 { font-family: 'Martian Mono', monospace; font-size: 10px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-muted); margin: 0 0 var(--sp-2); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--c-border); }
+  .archive-year h2 { font-family: 'Martian Mono', monospace; font-size: 11px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; color: var(--c-muted); margin: 0 0 var(--sp-2); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--c-border); }
   .archive-item {
     display: flex; align-items: baseline; gap: var(--sp-3); padding: 3px 0;
     border-bottom: 1px solid var(--c-border); font-size: 13px;
     transition: background-color var(--t-base), border-color var(--t-base);
     &:last-child { border-bottom: none; }
-    time { font-family: 'Martian Mono', monospace; font-size: 10px; color: var(--c-muted); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    time { font-family: 'Martian Mono', monospace; font-size: 11px; color: var(--c-muted); flex-shrink: 0; font-variant-numeric: tabular-nums; }
     a { color: var(--c-head); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     a:hover { color: var(--c-accent-deep); text-decoration: none; }
   }

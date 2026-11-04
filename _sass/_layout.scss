@@ -130,7 +130,7 @@
       max-width: 52ch;
     }
     .masthead-stat {
-      font-family: 'Martian Mono', monospace; font-size: 10px;
+      font-family: 'Martian Mono', monospace; font-size: 11px;
       color: var(--c-muted); letter-spacing: 0.04em; margin: 0;
     }
   }
@@ -138,4 +138,32 @@
   /* No entrance fadeIn here — .home-masthead lives inside main, which the
      cross-document view transition (main-content, in _animations.scss)
      already animates on every navigation. */
+
+  .site-footer {
+    max-width: min(88vw, 1320px);
+    margin: var(--sp-6) auto 0;
+    padding: var(--sp-4) clamp(16px, 2.5vw, 48px) var(--sp-6);
+    border-top: 1px solid var(--c-border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: var(--sp-3); text-align: center;
+  }
+  .footer-social {
+    display: flex; gap: var(--sp-3); order: 1; flex-basis: 100%; justify-content: center;
+    a { color: var(--c-muted); display: inline-flex; transition: color var(--t-fast); }
+    a:hover { color: var(--c-accent-deep); }
+  }
+  .footer-links {
+    order: 2; margin: 0;
+    a { font-family: 'Martian Mono', monospace; font-size: 11px; color: var(--c-muted); text-decoration: none; letter-spacing: 0.02em; }
+    a:hover { color: var(--c-accent-deep); text-decoration: underline; }
+  }
+  .footer-copy {
+    order: 3; margin: 0; font-family: 'Martian Mono', monospace; font-size: 11px;
+    color: var(--c-muted); letter-spacing: 0.02em;
+  }
+  .footer-links::after { content: '\00b7'; margin: 0 var(--sp-2); color: var(--c-muted); }
+
+  @media screen and (max-width: 900px) {
+    .site-footer { padding-bottom: calc(var(--sp-6) + 80px + env(safe-area-inset-bottom, 0px)); } /* clear FAB buttons */
+  }
 }

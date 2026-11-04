@@ -1,6 +1,6 @@
 title: oxbyte
 description: "HackTheBox machine writeups, CTF solutions, and offensive security research: retired boxes, AD attacks, web exploitation."
-tagline: "Full exploitation chains, not spoiler dumps. Enumeration through root, one retired box at a time."
+tagline: "Full exploitation chains from enumeration to root, one retired box at a time."
 url: "https://oxbyte.blog"
 lang: en-US
 timezone: UTC

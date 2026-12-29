@@ -1,0 +1,8 @@
+---
+import { Image } from 'astro:assets';
+import type { Writeup } from '../lib/writeups.ts';
+
+interface Props { data: Writeup['data'] }
+const { data } = Astro.props;
+---
+{data.avatar && <Image class="avatar" src={data.avatar} alt="" width={96} height={96} layout="fixed" loading="eager" />}

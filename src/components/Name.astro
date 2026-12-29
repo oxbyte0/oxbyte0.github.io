@@ -1,0 +1,13 @@
+---
+import { urlOf, type Writeup } from '../lib/writeups.ts';
+
+/**
+ * A machine's name, drawn heavier and wider the harder the machine is.
+ * data-name lets the name travel between pages (see public/theme.js).
+ */
+interface Props { writeup: Writeup; link?: boolean }
+const { writeup, link = true } = Astro.props;
+const { id, data } = writeup;
+const attributes = { class: `name name-${data.difficulty ?? 'medium'}`, 'data-name': id };
+---
+{link ? <a {...attributes} href={urlOf(writeup)}>{data.title}</a> : <span {...attributes}>{data.title}</span>}

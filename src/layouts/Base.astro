@@ -1,0 +1,19 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Head, { type Props as HeadProps } from '../components/Head.astro';
+import SearchDialog from '../components/SearchDialog.astro';
+import TopBar from '../components/TopBar.astro';
+---
+<!doctype html>
+<html lang="en">
+  <head><Head {...(Astro.props as HeadProps)} /></head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <TopBar />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <SearchDialog />
+    <script src="../scripts/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+Contact: https://github.com/oxbyte0/oxbyte0.github.io/security/advisories/new
+Contact: mailto:security@oxbyte.blog
+Expires: 2027-06-08T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://oxbyte.blog/.well-known/security.txt

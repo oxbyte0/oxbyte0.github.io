@@ -1,0 +1,18 @@
+---
+import { label } from '../lib/taxonomy.ts';
+import { formatDate, isoDate } from '../lib/text.ts';
+import type { Writeup } from '../lib/writeups.ts';
+import Name from './Name.astro';
+
+interface Props { writeup: Writeup }
+const { writeup } = Astro.props;
+const { data } = writeup;
+---
+<article class="row">
+  <h3><Name writeup={writeup} /></h3>
+  <p class="row-text">{data.summary}</p>
+  <p class="row-meta">
+    {[data.difficulty, data.os].map((value) => value && <span>{label(value)}</span>)}
+    <time datetime={isoDate(data.date)}>{formatDate(data.date)}</time>
+  </p>
+</article>

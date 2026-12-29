@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog id="searchDialog" class="search" aria-label="Search writeups">
+  <form method="dialog" class="search-bar">
+    <label class="visually-hidden" for="searchInput">Search writeups</label>
+    <Icon name="search" />
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Machine, technique, CVE, command"
+      autocomplete="off"
+      spellcheck="false"
+      role="combobox"
+      aria-expanded="false"
+      aria-controls="searchResults"
+      aria-autocomplete="list"
+    />
+    <button class="icon-btn" aria-label="Close search"><Icon name="close" /></button>
+  </form>
+  <ul id="searchResults" role="listbox" aria-label="Results"></ul>
+  <p id="searchStatus" class="search-status" role="status"></p>
+</dialog>

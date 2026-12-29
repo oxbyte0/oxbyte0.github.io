@@ -1,0 +1,31 @@
+@layer code {
+  code, pre { font-family: var(--mono); font-variant-ligatures: none; }
+  :not(pre) > code { padding: 0.1em 0.3em; background: var(--raised); font-size: 0.9em; overflow-wrap: anywhere; }
+  :is(.callout-warning, .callout-caution) code { background: none; font-weight: 650; }
+
+  .code { margin: var(--s4) 0 var(--s5); background: var(--code-paper); color: var(--code-ink); }
+  .code-head { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; padding-left: var(--s4); border-bottom: 1px solid var(--code-rule); color: var(--code-soft); font-size: 0.875rem; }
+  .copy-btn, .unfold-btn { min-height: 2.75rem; padding: 0 var(--s4); background: none; border: 0; color: inherit; font-size: 0.875rem; &:hover { color: var(--code-ink); text-decoration: underline; } }
+  .unfold-btn { width: 100%; border-top: 1px solid var(--code-rule); }
+  .code :focus-visible { outline-color: var(--code-ink); outline-offset: -3px; }
+
+  pre { margin: 0; padding: var(--s4); overflow-x: auto; font-size: 0.875rem; line-height: 1.6; tab-size: 4; scrollbar-width: thin; scrollbar-color: var(--code-soft) transparent; }
+
+  pre code { display: block; width: max-content; min-width: 100%; background: var(--code-paper); }
+
+  /* Buttons need script, so they stay hidden without it and long output shows in full. */
+  .copy-btn, .unfold-btn { display: none; }
+  .js :is(.copy-btn, .code-long .unfold-btn) { display: block; }
+  .js .code-long:not(.open) pre { max-height: 28rem; overflow-y: hidden; mask-image: linear-gradient(#000 80%, transparent); }
+
+  /* Weight and lightness carry the structure; a few warm hues separate the rest. */
+  .token {
+    &:is(.comment, .prolog, .doctype, .cdata, .shebang) { color: #c08f8a; }
+    &:is(.keyword, .tag, .atrule, .function, .class-name) { color: #fff; font-weight: 650; }
+    &:is(.string, .char, .attr-value, .regex, .url, .template-string) { color: #f2c48d; }
+    &:is(.number, .boolean, .constant, .symbol) { color: #f7a889; }
+    &:is(.variable, .parameter, .attr-name, .property, .builtin, .environment) { color: #e7b3c0; }
+    &.deleted { color: #ff9d95; }
+    &.inserted { color: #b5d6a4; }
+  }
+}

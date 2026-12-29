@@ -1,0 +1,12 @@
+---
+import Base from './Base.astro';
+
+/** Layout for plain Markdown pages in src/pages. */
+const { title, description } = Astro.props.frontmatter;
+---
+<Base title={`${title} | oxbyte`} description={description}>
+  <div class="prose">
+    <h1>{title}</h1>
+    <slot />
+  </div>
+</Base>

@@ -1,0 +1,57 @@
+---
+import { Font } from 'astro:assets';
+import { jsonForHtml } from '../lib/text.ts';
+import { SITE } from '../site.ts';
+
+export interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
+}
+
+const { title, description = SITE.description, image = '/og/default.png', type = 'website', noindex = false, schema } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const card = new URL(image, Astro.site).href;
+const goatcounter = import.meta.env.PUBLIC_GOATCOUNTER;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large'} />
+{!noindex && <link rel="canonical" href={url} />}
+
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#2d0b10" />
+<script is:inline src="/theme.js"></script>
+<Font cssVariable="--font-sans" preload />
+<Font cssVariable="--font-mono" />
+
+<meta property="og:site_name" content={SITE.title} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={card} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="alternate" type="application/atom+xml" title={SITE.title} href="/feed.xml" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+{schema && <script is:inline type="application/ld+json" set:html={jsonForHtml(schema)} />}
+{
+  goatcounter && (
+    <script
+      is:inline
+      async
+      src="/count.js"
+      data-goatcounter={`https://${goatcounter}.goatcounter.com/count`}
+    />
+  )
+}

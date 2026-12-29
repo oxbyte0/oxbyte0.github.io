@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.astro/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+
+# Private notes and unfinished work. This repository is public, so keep them here.
+private/
+.privacy-blocklist
+
+# Editors and systems
+.obsidian/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

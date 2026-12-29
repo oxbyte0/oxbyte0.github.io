@@ -1,0 +1,90 @@
+---
+import Name from '../components/Name.astro';
+import Base from '../layouts/Base.astro';
+import { DIFFICULTIES, label } from '../lib/taxonomy.ts';
+import { formatDate, isoDate, readingTime } from '../lib/text.ts';
+import { getWriteups, tally } from '../lib/writeups.ts';
+
+const writeups = await getWriteups();
+const rank = (difficulty?: string) => DIFFICULTIES.indexOf(difficulty as never);
+const difficulties = tally(writeups.map((w) => w.data.difficulty)).sort((a, b) => rank(b[0]) - rank(a[0]));
+const facets = [
+  { name: 'difficulty', title: 'Difficulty', options: difficulties },
+  { name: 'os', title: 'System', options: tally(writeups.map((w) => w.data.os)) },
+  { name: 'tag', title: 'Technique', options: tally(writeups.flatMap((w) => w.data.tags)) },
+];
+const sorts = [
+  ['newest', 'Newest'],
+  ['hardest', 'Hardest'],
+  ['longest', 'Longest'],
+  ['name', 'Name'],
+];
+---
+<Base title="Writeups | oxbyte" description={`${writeups.length} HackTheBox writeups. Filter by difficulty, system or technique.`}>
+  <h1>Writeups</h1>
+  <div class="archive">
+    <form class="rail" id="filters" role="search" aria-label="Filter writeups">
+      <label class="rail-text"><span>Name or summary</span><input type="search" name="q" autocomplete="off" spellcheck="false" /></label>
+      <details class="rail-more">
+        <summary>Filters</summary>
+        {
+          facets.map((facet) => (
+            <fieldset>
+              <legend>{facet.title}</legend>
+              <label><input type="radio" name={facet.name} value="" checked /><span>Any</span></label>
+              {facet.options.map(([value, n]) => (
+                <label>
+                  <input type="radio" name={facet.name} value={value} />
+                  <span>{label(value)}</span>
+                  <span class="n">{n}</span>
+                </label>
+              ))}
+            </fieldset>
+          ))
+        }
+      </details>
+    </form>
+
+    <div class="shelf">
+      <div class="shelf-head">
+        <p id="archiveCount" role="status">{writeups.length} writeups</p>
+        <button type="button" class="link" id="clearFilters" hidden>Clear filters</button>
+        <fieldset class="sorts" form="filters">
+          <legend class="visually-hidden">Sort by</legend>
+          {sorts.map(([value, title], i) => (
+            <label><input type="radio" name="sort" value={value} checked={i === 0} form="filters" />{title}</label>
+          ))}
+        </fieldset>
+      </div>
+      <ol class="shelf-list" id="shelf">
+        {
+          writeups.map((w) => {
+            const minutes = readingTime(w.body ?? '');
+            return (
+              <li
+                class="entry"
+                data-os={w.data.os}
+                data-difficulty={w.data.difficulty}
+                data-tag={w.data.tags.join(' ')}
+                data-text={`${w.data.title} ${w.data.summary} ${w.data.description}`.toLowerCase()}
+                data-rank={rank(w.data.difficulty)}
+                data-date={isoDate(w.data.date)}
+                data-minutes={minutes}
+              >
+                <h2><Name writeup={w} /></h2>
+                <p class="entry-text">{w.data.summary}</p>
+                <p class="entry-meta">
+                  <span>{w.data.difficulty && label(w.data.difficulty)}</span>
+                  <span>{w.data.os && label(w.data.os)}</span>
+                  <span>{minutes} min</span>
+                  <time datetime={isoDate(w.data.date)}>{formatDate(w.data.date)}</time>
+                </p>
+              </li>
+            );
+          })
+        }
+      </ol>
+      <p id="archiveEmpty" hidden>No writeup matches. Remove a filter, or use Search to look inside the full text.</p>
+    </div>
+  </div>
+</Base>

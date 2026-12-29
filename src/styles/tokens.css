@@ -1,0 +1,35 @@
+/*
+ * One colour, two directions: oxblood paper with pale ink, or pale paper with
+ * oxblood ink. Every other shade is a mix of the two.
+ */
+@layer tokens {
+  :root {
+    color-scheme: dark;
+    --paper: light-dark(#f3edec, #2d0b10);
+    --ink: light-dark(#3a0d14, #f3dfda);
+    --soft: light-dark(#744a4d, #c99e99);
+    --rule: light-dark(#d9c6c4, #57262b);
+    --raised: light-dark(#e8dddb, #3d1319);
+
+    /* Terminal output stays dark in both themes. */
+    --code-paper: light-dark(#2d0b10, #1d0609);
+    --code-ink: #f3dfda;
+    --code-soft: #c08f8a;
+    --code-rule: #57262b;
+
+    --sans: var(--font-sans);
+    --mono: var(--font-mono);
+
+    --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem;
+    --s5: 1.5rem; --s6: 2.5rem; --s7: 4rem; --s8: 7rem;
+    --edge: clamp(1rem, 4vw, 4rem);
+    --ease: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  @media (prefers-contrast: more) {
+    :root {
+      --paper: light-dark(#fff, #000); --ink: light-dark(#000, #fff); --soft: light-dark(#222, #e4e4e4);
+      --rule: light-dark(#444, #bbb); --raised: light-dark(#eee, #1c1c1c);
+    }
+  }
+}

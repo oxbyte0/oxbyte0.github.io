@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 } # most malicious releases are caught within days
+    groups:
+      npm: { patterns: ["*"] }
+    ignore:
+      # @astrojs/check supports TypeScript 5 and 6 only. Remove this when it supports 7.
+      - dependency-name: typescript
+        versions: [">=7"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ["*"] }

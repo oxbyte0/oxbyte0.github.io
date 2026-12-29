@@ -1,0 +1,19 @@
+@layer print {
+  @media print {
+    @page { margin: 1.6cm 2cm; }
+    :root { color-scheme: light; }
+    body { background: #fff; color: #111; font-size: 10.5pt; }
+    .topbar, .side-toc, .site-footer, .summary, .inline-toc, .post-actions, .post-nav, .related, .subscribe, .copy-btn, .unfold-btn, .skip-link, #progress { display: none !important; }
+    .post { display: block; }
+    main { padding: 0; }
+    h2, h3, h4 { break-after: avoid; }
+    img, tr { break-inside: avoid; }
+    .prose a[href^="http"]::after { content: ' (' attr(href) ')'; font-size: 8pt; word-break: break-all; }
+
+    /* Paper can't scroll: unfold long blocks and wrap long lines. */
+    .code { background: #f6f3f3; overflow: visible; }
+    .code-head { border: 0; color: #444; min-height: 0; padding-top: 4pt; }
+    pre, .js .code-long:not(.open) pre { max-height: none; mask: none; overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; background: none; color: #111; font-size: 8pt; }
+    .token { color: inherit !important; }
+  }
+}

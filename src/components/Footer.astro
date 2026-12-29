@@ -1,0 +1,11 @@
+---
+import { SITE } from '../site.ts';
+---
+<footer class="site-footer">
+  <p>{SITE.title}, {new Date().getUTCFullYear()}</p>
+  <p class="footer-links">
+    <a href="/feed.xml">RSS</a>
+    <a href="/privacy/">Privacy</a>
+    <a href={SITE.github} rel="me noopener">GitHub</a>
+  </p>
+</footer>

@@ -1,0 +1,14 @@
+---
+import { NAV, SITE } from '../site.ts';
+import Icon from './Icon.astro';
+
+const here = Astro.url.pathname;
+---
+<header class="topbar">
+  <a class="brand" href="/" aria-current={here === '/' ? 'page' : undefined}>{SITE.title}</a>
+  <nav aria-label="Site">
+    {NAV.map((link) => <a href={link.href} aria-current={here === link.href ? 'page' : undefined}>{link.label}</a>)}
+  </nav>
+  <button type="button" class="search-open" data-open-search aria-label="Search"><Icon name="search" /><span>Search</span><kbd>/</kbd></button>
+  <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch between light and dark"><Icon name="contrast" /></button>
+</header>

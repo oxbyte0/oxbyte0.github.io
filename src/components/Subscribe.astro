@@ -1,0 +1,27 @@
+---
+import { SITE } from '../site.ts';
+
+const newsletter: string = SITE.newsletter;
+---
+<section class="subscribe" aria-labelledby="subscribe">
+  <h2 id="subscribe">Subscribe</h2>
+  {
+    newsletter ? (
+      <form action={`https://buttondown.com/api/emails/embed-subscribe/${newsletter}`} method="post">
+        <label for="email">Email address</label>
+        <div class="subscribe-row">
+          <input type="email" id="email" name="email" autocomplete="email" required />
+          <button class="btn">Subscribe</button>
+        </div>
+        <p>
+          One email per writeup, unsubscribe any time. See <a href="/privacy/">privacy</a>, or use the{' '}
+          <a href="/feed.xml">RSS feed</a> instead.
+        </p>
+      </form>
+    ) : (
+      <p>
+        New writeups appear in the <a href="/feed.xml">RSS feed</a>.
+      </p>
+    )
+  }
+</section>

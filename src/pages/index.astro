@@ -1,0 +1,62 @@
+---
+import Name from '../components/Name.astro';
+import Subscribe from '../components/Subscribe.astro';
+import WriteupRow from '../components/WriteupRow.astro';
+import Base from '../layouts/Base.astro';
+import { DIFFICULTIES, label } from '../lib/taxonomy.ts';
+import { getWriteups, tally } from '../lib/writeups.ts';
+import { SITE } from '../site.ts';
+
+const LATEST = 5;
+const writeups = await getWriteups();
+const featured = writeups.filter((w) => w.data.featured);
+const latest = writeups.filter((w) => !w.data.featured).slice(0, LATEST);
+
+const used = new Set(writeups.map((w) => w.data.difficulty));
+const filters = [
+  ...DIFFICULTIES.filter((d) => used.has(d)),
+  ...tally(writeups.map((w) => w.data.os)).map(([os]) => os),
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.title,
+  url: SITE.url,
+  description: SITE.description,
+};
+---
+<Base title={`${SITE.title}: HackTheBox writeups`} schema={schema}>
+  <header class="intro">
+    <h1 class="tagline">{SITE.tagline}</h1>
+    <p class="actions"><a class="btn" href="/profile/">Profile</a></p>
+  </header>
+
+  <section class="index" aria-label="All machines">
+    <fieldset class="picker">
+      <legend>Bolder names are harder machines.</legend>
+      {['all', ...filters].map((value) => (
+        <label><input type="radio" name="show" value={value} checked={value === 'all'} />{label(value)}</label>
+      ))}
+    </fieldset>
+    <ul class="names">
+      {writeups.map((writeup) => (
+        <li class={`is-${writeup.data.difficulty} is-${writeup.data.os}`}><Name writeup={writeup} />{' '}</li>
+      ))}
+    </ul>
+  </section>
+
+  {featured.length > 0 && (
+    <section aria-labelledby="start">
+      <h2 id="start">Selected writeups</h2>
+      {featured.map((writeup) => <WriteupRow writeup={writeup} />)}
+    </section>
+  )}
+
+  <section aria-labelledby="latest">
+    <h2 id="latest">Recent writeups</h2>
+    {latest.map((writeup) => <WriteupRow writeup={writeup} />)}
+    <p class="more"><a href="/archive/">All {writeups.length} writeups</a></p>
+  </section>
+
+  <Subscribe />
+</Base>

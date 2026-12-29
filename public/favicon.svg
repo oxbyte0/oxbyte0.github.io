@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>oxbyte</title>
+  <path fill="#2d0b10" d="M0 0h32v32H0z"/>
+  <path fill="none" stroke="#f3dfda" stroke-width="4.5" d="M9 9.2a6.8 6.8 0 1 0 0 13.6A6.8 6.8 0 0 0 9 9.2Zm9 0 11 13.6m0-13.6L18 22.8"/>
+</svg>

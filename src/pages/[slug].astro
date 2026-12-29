@@ -1,0 +1,135 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Avatar from '../components/Avatar.astro';
+import Name from '../components/Name.astro';
+import Subscribe from '../components/Subscribe.astro';
+import Toc from '../components/Toc.astro';
+import WriteupRow from '../components/WriteupRow.astro';
+import Base from '../layouts/Base.astro';
+import { label } from '../lib/taxonomy.ts';
+import { formatDate, isoDate, readingTime } from '../lib/text.ts';
+import { getWriteups, related, urlOf } from '../lib/writeups.ts';
+import { SITE } from '../site.ts';
+
+export const getStaticPaths = (async () => {
+  const writeups = await getWriteups();
+  return writeups.map((writeup, i) => ({
+    params: { slug: writeup.id },
+    props: { writeup, newer: writeups[i - 1], older: writeups[i + 1], similar: related(writeup, writeups) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { writeup, newer, older, similar } = Astro.props;
+const { data } = writeup;
+const { Content, headings } = await render(writeup);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const url = new URL(urlOf(writeup), SITE.url).href;
+const image = `/og/${writeup.id}.png`;
+
+const report = `${SITE.repo}/issues/new?${new URLSearchParams({ title: `${data.title}: `, body: `About ${url}\n\n` })}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      headline: data.title,
+      description: data.summary,
+      url,
+      mainEntityOfPage: url,
+      image: new URL(image, SITE.url).href,
+      datePublished: isoDate(data.date),
+      dateModified: isoDate(data.updated ?? data.date),
+      author: { '@type': 'Person', name: SITE.author, url: `${SITE.url}/profile/` },
+      keywords: [data.os, data.difficulty, ...data.tags].filter(Boolean).join(', '),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.title, item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Writeups', item: `${SITE.url}/archive/` },
+        { '@type': 'ListItem', position: 3, name: data.title, item: url },
+      ],
+    },
+  ],
+};
+---
+<Base
+  title={data.os ? `${data.title}: HackTheBox writeup | oxbyte` : `${data.title} | oxbyte`}
+  description={data.summary}
+  type="article"
+  image={image}
+  schema={schema}
+>
+  <div id="progress" aria-hidden="true"></div>
+  <article class="post" data-pagefind-body>
+    <header class="post-header">
+      <h1 data-pagefind-meta="title"><Name writeup={writeup} link={false} /></h1>
+      <Avatar data={data} />
+      <p class="post-meta">
+        {[data.difficulty, data.os].map((value) => value && <span>{label(value)} </span>)}
+        <time datetime={isoDate(data.date)} data-pagefind-ignore>{formatDate(data.date)}</time>
+        <span data-pagefind-ignore>{readingTime(writeup.body ?? '')} min read</span>
+        {data.creators.length > 0 && <span>Machine by {data.creators.join(' and ')}</span>}
+        <span hidden data-pagefind-meta="info" data-pagefind-ignore="index">{[data.difficulty, data.os].filter(Boolean).join(', ')}</span>
+      </p>
+      {
+        data.tags.length > 0 && (
+          <ul class="tags" aria-label="Techniques">
+            {data.tags.map((tag) => <li><a href={`/archive/?tag=${tag}`}>{label(tag)}</a></li>)}
+          </ul>
+        )
+      }
+    </header>
+
+    <details class="summary">
+      <summary data-pagefind-ignore>Attack path (spoilers)</summary>
+      <p>{data.description}</p>
+    </details>
+
+    {
+      toc.length > 1 && (
+        <details class="inline-toc" data-pagefind-ignore>
+          <summary>On this page</summary>
+          <Toc headings={toc} />
+        </details>
+      )
+    }
+    {
+      toc.length > 1 && (
+        <nav class="side-toc" id="sideToc" aria-label="On this page" data-pagefind-ignore>
+          <Toc headings={toc} />
+        </nav>
+      )
+    }
+
+    <div class="post-body prose"><Content /></div>
+
+    <div class="post-actions" data-pagefind-ignore>
+      <button type="button" class="btn" id="copyLink" data-url={url}>Copy link</button>
+      <button type="button" class="btn" data-print>Save as PDF</button>
+      <a class="btn" href={report}>Report a mistake</a>
+    </div>
+  </article>
+
+  {
+    (older || newer) && (
+      <nav class="post-nav" aria-label="More writeups">
+        {older && <span><small>Older</small><Name writeup={older} /></span>}
+        {newer && <span><small>Newer</small><Name writeup={newer} /></span>}
+      </nav>
+    )
+  }
+
+  {
+    similar.length > 0 && (
+      <section class="related">
+        <h2>Similar writeups</h2>
+        {similar.map((w) => <WriteupRow writeup={w} />)}
+      </section>
+    )
+  }
+
+  <Subscribe />
+</Base>

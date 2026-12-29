@@ -1,0 +1,35 @@
+@layer layout {
+  main { padding: var(--s6) var(--edge) var(--s8); min-width: 0; }
+  main > section { margin-top: var(--s8); }
+
+  .topbar {
+    display: flex; align-items: center; gap: var(--s5); padding: var(--s4) var(--edge); font-size: 1rem;
+    nav { display: flex; gap: var(--s5); margin-right: auto; }
+    a { display: inline-block; padding: var(--s2) 0; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; }
+  }
+  .brand { font-weight: 850; font-stretch: 125%; letter-spacing: -0.02em; }
+  .search-open { display: flex; align-items: center; gap: var(--s2); min-height: 2.75rem; padding: 0; background: none; border: 0; &:hover span { text-decoration: underline; } }
+  .icon-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; background: none; border: 0; }
+  .topbar .icon-btn { margin-right: -0.85rem; }
+
+  .site-footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); padding: var(--s5) var(--edge); border-top: 1px solid var(--rule); font-size: 0.9375rem;
+    p { margin: 0; }
+    a { display: inline-block; padding: var(--s2) 0; }
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
+
+  /* Reading progress, driven by the scroll position without script. */
+  #progress { display: none; }
+  @supports (animation-timeline: scroll()) {
+    #progress { display: block; position: fixed; inset: 0 0 auto; height: 3px; z-index: 30; background: var(--ink); transform-origin: 0 50%; animation: progress linear both; animation-timeline: scroll(root); }
+    @keyframes progress { from { transform: scaleX(0); } }
+  }
+
+  @media (max-width: 560px) {
+    .topbar { gap: var(--s4); nav { gap: var(--s4); } }
+    .search-open { width: 2.75rem; justify-content: center; span, kbd { display: none; } }
+  }
+}

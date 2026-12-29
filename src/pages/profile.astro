@@ -1,0 +1,76 @@
+---
+import WriteupRow from '../components/WriteupRow.astro';
+import Base from '../layouts/Base.astro';
+import { provenClaims } from '../lib/claims.ts';
+import { getWriteups, urlOf } from '../lib/writeups.ts';
+import { PROFILE } from '../profile.ts';
+import { SITE } from '../site.ts';
+
+const SHOWN = 6;
+const claims = await provenClaims();
+const featured = (await getWriteups()).filter((w) => w.data.featured);
+const contact = btoa(SITE.contact);
+---
+<Base title="Profile | oxbyte" description={`${PROFILE.role}. Skills, tools and selected writeups.`}>
+  <div class="cv">
+    <header class="cv-head">
+      <h1>{SITE.author}</h1>
+      <p class="cv-role">{PROFILE.role}</p>
+      <ul class="inline-list">
+        <li><a href={SITE.github}>GitHub</a></li>
+        <li class="needs-js"><button type="button" class="link" data-contact={contact}>Work history and contact on LinkedIn</button></li>
+      </ul>
+    </header>
+
+    <section class="cv-part" aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl class="claims">
+        {
+          claims.map((claim) => (
+            <div>
+              <dt>{claim.area}</dt>
+              <dd>
+                {claim.proof.slice(0, SHOWN).map((w) => <a href={urlOf(w)}>{w.data.title}</a>)}
+                {claim.proof.length > SHOWN && <span>and {claim.proof.length - SHOWN} more</span>}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="cv-part" aria-labelledby="tools">
+      <h2 id="tools">Tools</h2>
+      <dl class="claims plain">{PROFILE.tools.map(([group, list]) => <div><dt>{group}</dt><dd>{list}</dd></div>)}</dl>
+    </section>
+
+    <section class="cv-part" aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <div>
+        {
+          PROFILE.projects.map((project) => (
+            <article class="cv-item">
+              <h3><a href={project.url}>{project.name}</a></h3>
+              <p>{project.summary}</p>
+              <p class="cv-sub">{project.built.join(', ')}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="cv-part" aria-labelledby="method">
+      <h2 id="method">Scope and ethics</h2>
+      <p>The writeups cover retired HackTheBox machines only. They contain no client or employer data.</p>
+    </section>
+  </div>
+
+  {
+    featured.length > 0 && (
+      <section aria-labelledby="work">
+        <h2 id="work">Selected writeups</h2>
+        {featured.map((writeup) => <WriteupRow writeup={writeup} />)}
+      </section>
+    )
+  }
+</Base>

@@ -1,0 +1,66 @@
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; text-size-adjust: 100%; scrollbar-color: var(--rule) var(--paper); }
+  body { margin: 0; min-height: 100vh; font: 420 1.0625rem/1.65 var(--sans); color: var(--ink); background: var(--paper); }
+
+  ::selection { background: var(--ink); color: var(--paper); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  main:focus { outline: none; }
+
+  h1, h2, h3, h4, h5, h6 { margin: 0 0 var(--s3); font-weight: 750; line-height: 1.15; text-wrap: balance; overflow-wrap: break-word; }
+  h2 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); font-stretch: 112%; letter-spacing: -0.02em; }
+  h3 { font-size: 1.3rem; letter-spacing: -0.01em; }
+  h4, h5, h6 { font-size: 1.0625rem; }
+
+  p, ul, ol { margin: 0 0 var(--s4); }
+  strong { font-weight: 700; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--soft); }
+  a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+  img { max-width: 100%; height: auto; display: block; }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: var(--s6) 0; }
+  button, input, select { font: inherit; color: inherit; border-radius: 0; }
+  button { cursor: pointer; }
+  time { font-variant-numeric: tabular-nums; }
+  kbd { font: 0.8125rem/1 var(--mono); color: var(--soft); }
+  mark { background: none; color: inherit; font-weight: 750; text-decoration: underline; }
+
+  .icon { flex: none; display: block; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .skip-link { position: fixed; top: var(--s3); left: var(--s3); z-index: 100; padding: var(--s2) var(--s4); background: var(--ink); color: var(--paper); transform: translateY(-200%); }
+  .skip-link:focus { transform: none; }
+
+  /* Long-form text. Prose keeps a readable measure; code, tables and screenshots use the full column. */
+  .prose {
+    > :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5) { max-width: 68ch; }
+    > h1 { font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 850; font-stretch: 120%; letter-spacing: -0.03em; }
+    > h2 { margin-top: var(--s7); }
+    > h3 { margin-top: var(--s6); }
+    > :is(h4, h5) { margin-top: var(--s5); }
+    > :first-child { margin-top: 0; }
+    p, li { overflow-wrap: break-word; }
+    li { margin-bottom: var(--s1); }
+    img { margin: var(--s5) 0; }
+    .js & img { cursor: zoom-in; }
+    table { display: block; overflow-x: auto; border-collapse: collapse; margin: var(--s5) 0; font-size: 0.9375rem; }
+    :is(th, td) { text-align: left; padding: var(--s2) var(--s4) var(--s2) 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  }
+
+  blockquote { margin: var(--s5) 0; padding: var(--s4) var(--s5); background: var(--raised); > :last-child { margin-bottom: 0; } }
+  .callout-title { margin-bottom: var(--s1); font-weight: 750; }
+  :is(.callout-warning, .callout-caution) { background: var(--ink); color: var(--paper); }
+
+  /* System settings. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    #progress { display: none; }
+  }
+  /* The name you open travels into the next page. public/theme.js picks which one. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+  }
+}
